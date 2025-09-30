@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Funções Afins e Quadráticas: Resumo Completo</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --quadratic: #9b59b6;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        h2 {
+            color: var(--primary);
+            border-bottom: 2px solid var(--secondary);
+            padding-bottom: 10px;
+            margin: 30px 0 20px;
+        }
+        
+        h3 {
+            color: var(--secondary);
+            margin: 20px 0 10px;
+        }
+        
+        .quadratic {
+            color: var(--quadratic);
+        }
+        
+        .topic {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .topic:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .bizu {
+            background-color: var(--light);
+            border-left: 4px solid var(--accent);
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .formula {
+            background-color: #e8f4fc;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            text-align: center;
+        }
+        
+        .quadratic-formula {
+            background-color: #f4e8fc;
+            border-left: 4px solid var(--quadratic);
+        }
+        
+        .tip {
+            background-color: #fff9e6;
+            border: 1px dashed #f1c40f;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        
+        .example {
+            background-color: #f0f8ff;
+            border: 1px solid #b0c4de;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .graph-container {
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 15px 0;
+            text-align: center;
+        }
+        
+        .graph {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(to bottom, #e3f2fd, #f3e5f5);
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            margin: 10px 0;
+            position: relative;
+        }
+        
+        .axis {
+            position: absolute;
+            background-color: #333;
+        }
+        
+        .x-axis {
+            width: 100%;
+            height: 2px;
+            bottom: 50%;
+            left: 0;
+        }
+        
+        .y-axis {
+            width: 2px;
+            height: 100%;
+            left: 50%;
+            top: 0;
+        }
+        
+        .linear-line {
+            position: absolute;
+            height: 2px;
+            background-color: var(--secondary);
+            transform-origin: left center;
+            width: 80%;
+            left: 10%;
+            bottom: 50%;
+        }
+        
+        .quadratic-curve {
+            position: absolute;
+            width: 80%;
+            height: 80%;
+            left: 10%;
+            top: 10%;
+            border: 2px solid var(--quadratic);
+            border-top: none;
+            border-radius: 0 0 50% 50%;
+        }
+        
+        .vertex {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background-color: var(--accent);
+            border-radius: 50%;
+            top: 10%;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: var(--dark);
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Funções Afins e Quadráticas: Resumo Completo</h1>
+            <p>Bizus e macetes para dominar funções do 1º e 2º grau</p>
+        </header>
+        
+        <main>
+            <section>
+                <h2>Conteúdos Abordados</h2>
+                <div class="grid">
+                    <div class="topic">
+                        <h3>Funções Afins - Problemas Contextualizados</h3>
+                        <div class="bizu">
+                            <strong>BIZU:</strong> Função afim: f(x) = ax + b, onde "a" é a taxa de variação e "b" é o valor inicial
+                        </div>
+                        <p>Forma geral da função afim:</p>
+                        <div class="formula">
+                            f(x) = ax + b
+                        </div>
+                        <p>Aplicações reais:</p>
+                        <ul>
+                            <li>Custos fixos e variáveis</li>
+                            <li>Tarifas de serviços</li>
+                            <li>Conversão de unidades</li>
+                            <li>Problemas de movimento uniforme</li>
+                        </ul>
+                        <div class="example">
+                            <strong>Exemplo:</strong> Um táxi cobra R$ 5,00 de bandeirada mais R$ 2,50 por km.<br>
+                            Função: f(x) = 2,50x + 5,00 (onde x é a distância em km)
+                        </div>
+                        <div class="tip">
+                            <strong>MACETE:</strong> Identifique o valor fixo (b) e a taxa de variação (a) no problema.
+                        </div>
+                    </div>
+                    
+                    <div class="topic">
+                        <h3>Sistemas de Equações e Interpretação Gráfica</h3>
+                        <div class="bizu">
+                            <strong>BIZU:</strong> A solução de um sistema é o ponto de interseção das retas no gráfico
+                        </div>
+                        <p>Métodos de resolução:</p>
+                        <ul>
+                            <li>Substituição</li>
+                            <li>Adição</li>
+                            <li>Comparação</li>
+                        </ul>
+                        <div class="graph-container">
+                            <p>Interseção de duas funções afins:</p>
+                            <div class="graph">
+                                <div class="axis x-axis"></div>
+                                <div class="axis y-axis"></div>
+                                <div class="linear-line" style="transform: rotate(-5deg);"></div>
+                                <div class="linear-line" style="background-color: var(--accent); transform: rotate(5deg);"></div>
+                                <div style="position: absolute; left: 50%; bottom: 50%; width: 8px; height: 8px; background-color: var(--primary); border-radius: 50%; transform: translate(-50%, 50%);"></div>
+                            </div>
+                            <p>Ponto de interseção: solução do sistema</p>
+                        </div>
+                        <div class="tip">
+                            <strong>MACETE:</strong> Se as retas forem paralelas (mesmo a), o sistema é impossível. Se forem coincidentes, é indeterminado.
+                        </div>
+                    </div>
+                    
+                    <div class="topic">
+                        <h3>Função Quadrática - Estrutura e Cálculo</h3>
+                        <div class="bizu">
+                            <strong>BIZU:</strong> Função quadrática: f(x) = ax² + bx + c, com a ≠ 0
+                        </div>
+                        <p>Forma geral da função quadrática:</p>
+                        <div class="formula quadratic-formula">
+                            f(x) = ax² + bx + c
+                        </div>
+                        <p>Para calcular f(x) em pontos específicos:</p>
+                        <ol>
+                            <li>Substitua x pelo valor desejado</li>
+                            <li>Calcule x²</li>
+                            <li>Multiplique por a</li>
+                            <li>Some bx</li>
+                            <li>Some c</li>
+                        </ol>
+                        <div class="example">
+                            <strong>Exemplo:</strong> f(x) = 2x² - 3x + 1<br>
+                            f(2) = 2×(2)² - 3×2 + 1 = 8 - 6 + 1 = 3
+                        </div>
+                        <div class="tip">
+                            <strong>MACETE:</strong> Calcule primeiro o x², depois multiplique por a, depois some os outros termos.
+                        </div>
+                    </div>
+                    
+                    <div class="topic">
+                        <h3>Gráfico da Função Quadrática - Parábola</h3>
+                        <div class="bizu">
+                            <strong>BIZU:</strong> O gráfico é uma parábola com concavidade para cima (a > 0) ou para baixo (a < 0)
+                        </div>
+                        <div class="graph-container">
+                            <p>Parábola com vértice destacado:</p>
+                            <div class="graph">
+                                <div class="axis x-axis"></div>
+                                <div class="axis y-axis"></div>
+                                <div class="quadratic-curve"></div>
+                                <div class="vertex"></div>
+                            </div>
+                            <p>Vértice: ponto de máximo ou mínimo</p>
+                        </div>
+                        <p>Elementos importantes:</p>
+                        <ul>
+                            <li>Concavidade: determinada pelo sinal de a</li>
+                            <li>Vértice: ponto de máximo/minimo</li>
+                            <li>Raízes: pontos onde a parábola corta o eixo x</li>
+                        </ul>
+                        <div class="tip">
+                            <strong>MACETE:</strong> Para esboçar a parábola, calcule o vértice e pelo menos mais 3 pontos.
+                        </div>
+                    </div>
+                    
+                    <div class="topic">
+                        <h3>Vértice da Parábola</h3>
+                        <div class="bizu">
+                            <strong>BIZU:</strong> Coordenadas do vértice: V = (-b/2a, -Δ/4a)
+                        </div>
+                        <p>Fórmulas do vértice:</p>
+                        <div class="formula quadratic-formula">
+                            x<sub>v</sub> = -b / 2a<br>
+                            y<sub>v</sub> = -Δ / 4a
+                        </div>
+                        <p>Onde Δ = b² - 4ac (discriminante)</p>
+                        <div class="example">
+                            <strong>Exemplo:</strong> f(x) = x² - 4x + 3<br>
+                            x<sub>v</sub> = -(-4)/(2×1) = 4/2 = 2<br>
+                            y<sub>v</sub> = f(2) = 2² - 4×2 + 3 = 4 - 8 + 3 = -1<br>
+                            Vértice: V(2, -1)
+                        </div>
+                        <div class="tip">
+                            <strong>MACETE:</strong> O x do vértice é o ponto médio entre as raízes (quando existem).
+                        </div>
+                    </div>
+                    
+                    <div class="topic">
+                        <h3>Concavidade e Interseções com os Eixos</h3>
+                        <div class="bizu">
+                            <strong>BIZU:</strong> Concavidade: a > 0 (para cima) | a < 0 (para baixo)
+                        </div>
+                        <p>Interseções com os eixos:</p>
+                        <ul>
+                            <li><strong>Eixo y:</strong> ponto (0, c)</li>
+                            <li><strong>Eixo x:</strong> raízes da equação ax² + bx + c = 0</li>
+                        </ul>
+                        <p>Para encontrar as raízes (interseção com eixo x):</p>
+                        <div class="formula quadratic-formula">
+                            x = [-b ± √(b² - 4ac)] / 2a
+                        </div>
+                        <div class="tip">
+                            <strong>MACETE:</strong> Se Δ > 0, corta o eixo x em 2 pontos. Se Δ = 0, toca o eixo x. Se Δ < 0, não corta o eixo x.
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section>
+                <h2>Resumo de Fórmulas Principais</h2>
+                <div class="topic">
+                    <div class="formula">
+                        <strong>Função Afim:</strong> f(x) = ax + b<br>
+                        <strong>Função Quadrática:</strong> f(x) = ax² + bx + c<br>
+                        <strong>Vértice:</strong> V = (-b/2a, -Δ/4a)<br>
+                        <strong>Discriminante:</strong> Δ = b² - 4ac<br>
+                        <strong>Raízes:</strong> x = [-b ± √Δ] / 2a
+                    </div>
+                </div>
+            </section>
+            
+            <section>
+                <h2>Aplicações Práticas</h2>
+                <div class="grid">
+                    <div class="topic">
+                        <h3>Problemas com Funções Afins</h3>
+                        <div class="example">
+                            <strong>Exemplo 1:</strong> Uma empresa cobra R$ 80,00 fixos mais R$ 0,50 por página impressa.<br>
+                            Função: C(x) = 0,50x + 80,00
+                        </div>
+                        <div class="example">
+                            <strong>Exemplo 2:</strong> Um carro consome 1 litro de combustível a cada 12 km.<br>
+                            Função: C(d) = d/12 (onde d é a distância em km)
+                        </div>
+                    </div>
+                    
+                    <div class="topic">
+                        <h3>Problemas com Funções Quadráticas</h3>
+                        <div class="example">
+                            <strong>Exemplo 1:</strong> Área de um retângulo com perímetro fixo.<br>
+                            Se o perímetro é 20m e um lado mede x, o outro mede 10-x.<br>
+                            Área: A(x) = x(10-x) = -x² + 10x
+                        </div>
+                        <div class="example">
+                            <strong>Exemplo 2:</strong> Lançamento de projétil.<br>
+                            Altura: h(t) = -5t² + 20t + 1,5 (exemplo simplificado)
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <footer>
+            <p>Funções Afins e Quadráticas - Resumo Completo</p>
+            <p>Use esses bizus e macetes para dominar as funções do 1º e 2º grau!</p>
+        </footer>
+    </div>
+</body>
+</html>
